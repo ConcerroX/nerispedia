@@ -8,5 +8,4 @@ services:
       - ./src/extensions/MobileFrontend/:/var/www/html/extensions/MobileFrontend/
       - ./src/skins/Material/:/var/www/html/skins/Material/
       - ./src/skins/Nerispedia/:/var/www/html/skins/Nerispedia/
-      # 重新配置期间先注释，避免挂载源缺失导致 Docker 建空目录
-      # - ./src/LocalSettings.php:/var/www/html/LocalSettings.php
+      - ./src/LocalSettings.php:/var/www/html/LocalSettings.php

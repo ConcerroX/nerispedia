@@ -2,8 +2,6 @@ services:
   nerispedia:
     image: 154.9.24.158:5000/nerispedia:latest
     container_name: nerispedia
-    ports:
-      - "${NERISPEDIA_PORT:-80}:80"
     environment:
       - NERISPEDIA_ENV=${NERISPEDIA_ENV:-production}
       - NERISPEDIA_SERVER=${NERISPEDIA_SERVER:-http://localhost:81}
@@ -14,6 +12,34 @@ services:
     volumes:
       - nerispedia-cache:/var/cache/nerispedia
       - nerispedia-images:/var/www/html/images
+
+  oauth2-proxy:
+    image: quay.io/oauth2-proxy/oauth2-proxy:v7.6.0
+    container_name: nerispedia-oauth2-proxy
+    depends_on:
+      - nerispedia
+    restart: always
+    ports:
+      - "${NERISPEDIA_PORT:-80}:4180"
+    environment:
+      OAUTH2_PROXY_CLIENT_ID: 322bisw1xodsoagib4wi5
+      OAUTH2_PROXY_CLIENT_SECRET: ${OAUTH2_PROXY_CLIENT_SECRET:?OAUTH2_PROXY_CLIENT_SECRET is required}
+      OAUTH2_PROXY_COOKIE_SECRET: ${OAUTH2_PROXY_COOKIE_SECRET:?OAUTH2_PROXY_COOKIE_SECRET is required}
+    command:
+      - --http-address=0.0.0.0:4180
+      - --provider=oidc
+      - --oidc-issuer-url=https://auth.ninrican.xyz/oidc
+      - --email-domain=*
+      - --upstream=http://nerispedia:80
+      - --redirect-url=${NERISPEDIA_SERVER:-http://localhost:81}/oauth2/callback
+      - --reverse-proxy=true
+      - --pass-user-headers
+      - --set-xauthrequest
+      - --skip-auth-route=.*
+      - --skip-provider-button=true
+      - --cookie-secure=false
+      - --scope=openid profile email
+      - --code-challenge-method=S256
 
 volumes:
   nerispedia-cache:

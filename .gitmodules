@@ -10,3 +10,11 @@
 	path = src/extensions/CodeMirror
 	url = https://github.com/wikimedia/mediawiki-extensions-CodeMirror.git
 	branch = REL1_46
+[submodule "src/extensions/Auth_remoteuser"]
+	path = src/extensions/Auth_remoteuser
+	url = https://github.com/wikimedia/mediawiki-extensions-Auth_remoteuser.git
+	branch = REL1_46
+[submodule "src/extensions/RealNames"]
+	path = src/extensions/RealNames
+	url = https://github.com/wikimedia/mediawiki-extensions-RealNames.git
+	branch = REL1_46
