@@ -7,6 +7,8 @@ services:
       - NERISPEDIA_SERVER=${NERISPEDIA_SERVER:-http://localhost:81}
       - NERISPEDIA_DB_PASSWORD=${NERISPEDIA_DB_PASSWORD:?NERISPEDIA_DB_PASSWORD is required}
       - NERISPEDIA_DB_SERVER=${NERISPEDIA_DB_SERVER:-host.docker.internal:8306}
+      - NERISPEDIA_SECRET_KEY=${NERISPEDIA_SECRET_KEY:?NERISPEDIA_SECRET_KEY is required}
+      - NERISPEDIA_UPGRADE_KEY=${NERISPEDIA_UPGRADE_KEY:-change-me}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
