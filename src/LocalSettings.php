@@ -62,7 +62,7 @@ $wgEmailAuthentication = true;
 
 ## Database settings
 $wgDBtype = "postgres";
-$wgDBserver = "host.docker.internal";
+$wgDBserver = getenv( 'NERISPEDIA_DB_HOST' ) ?: 'host.docker.internal';
 $wgDBname = "nerispedia";
 $wgDBuser = "nerispedia";
 $wgDBpassword = getenv( 'NERISPEDIA_DB_PASSWORD' ) ?: '';
