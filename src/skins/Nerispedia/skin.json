@@ -23,6 +23,16 @@
                     "name": "nerispedia",
                     "responsive": true,
                     "toc": false,
+                    "menus": [
+                        "user-interface-preferences",
+                        "user-page",
+                        "user-menu",
+                        "notifications",
+                        "views",
+                        "actions",
+                        "variants",
+                        "associated-pages"
+                    ],
                     "templateDirectory": "templates",
                     "templateSectionLinks": "SectionEdit",
                     "messages": [
