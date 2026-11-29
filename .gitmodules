@@ -1,0 +1,12 @@
+[submodule "src/extensions/VisualEditor"]
+	path = src/extensions/VisualEditor
+	url = https://github.com/ConcerroX/mediawiki-visual-editor.git
+	branch = REL1_46
+[submodule "src/extensions/MobileFrontend"]
+	path = src/extensions/MobileFrontend
+	url = https://github.com/wikimedia/mediawiki-extensions-MobileFrontend.git
+	branch = REL1_46
+[submodule "src/extensions/CodeMirror"]
+	path = src/extensions/CodeMirror
+	url = https://github.com/wikimedia/mediawiki-extensions-CodeMirror.git
+	branch = REL1_46

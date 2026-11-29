@@ -1,0 +1,43 @@
+@import "../../mediaWiki/common";
+@import "toolbar";
+
+.mw-overlays-container {
+    left: 0;
+    top: 0;
+    height: 100vh;
+    width: 100vw;
+    z-index: 24;
+    position: absolute;
+    isolation: isolate;
+    pointer-events: none;
+
+    .overlay {
+        pointer-events: auto;
+
+        &.editor-overlay { // 编辑器叠加层
+            .overlay-header-container {
+                box-shadow: none;
+
+                .overlay-header {
+                    outline: none !important;
+
+                    .toolbar()
+                }
+            }
+
+            .overlay-content { // 内容与对话框区域
+                margin-top: 56px; // 工具栏
+                max-height: calc(100% - 56px);
+                overflow-y: scroll;
+
+                .mw-body-content { // TODO: 移除顶部的空白
+                    .auto-width-container(); // TODO: 不使用此 Mixin
+
+                    .ve-ce-branchNode.ve-ce-documentNode.ve-ce-attachedRootNode.ve-ce-rootNode {
+                        padding: 0 !important; // 移除莫名其妙的空白
+                    }
+                }
+            }
+        }
+    }
+}

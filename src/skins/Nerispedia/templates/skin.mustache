@@ -1,0 +1,88 @@
+<link rel="stylesheet" href="https://unpkg.com/material-components-web@latest/dist/material-components-web.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined">
+<script src="https://unpkg.com/material-components-web@latest/dist/material-components-web.min.js"></script>
+
+<div id="mw-wrapper">
+
+    <div id="mw-navigation">
+        {{>Header}}
+        <div id="siteNotice">{{{html-site-notice}}}</div>
+        {{{html-user-message}}}
+    </div>
+
+    <div class="mdc-top-app-bar--fixed-adjust">
+
+        <aside class="mdc-drawer mdc-drawer--dismissible">
+            <div class="mdc-drawer__content">
+                <nav class="mdc-list" id="sidebar-nav">
+
+                    {{#data-portlets-sidebar}}
+                        {{#data-portlets-first}}
+                            {{#array-items}}
+                                {{#array-links}}
+                                    <a class="mdc-list-item" tabindex="0" {{#array-attributes}} {{key}}="{{value}}
+                                    " {{/array-attributes}}>
+                                    <span class="mdc-list-item__ripple"></span>
+                                    <span class="mdc-list-item__text">{{text}}</span>
+                                    </a>
+                                {{/array-links}}
+                            {{/array-items}}
+                        {{/data-portlets-first}}
+                    {{/data-portlets-sidebar}}
+
+                </nav>
+            </div>
+        </aside>
+
+        <div class="mdc-drawer-app-content" id="mainContent">
+
+            <div class="mw-body" id="content">
+                <!--        <div class="mw-indicators mw-body-content">-->
+                    <!--            {{#array-indicators}}-->
+                <!--                <div id="{{id}}" class="{{class}}">{{{html}}}</div>-->
+                    <!--            {{/array-indicators}}-->
+                <!--        </div>-->
+                <!-- #bodyContent 为移动端 VE 的挂载点 -->
+                <main class="article-page-body mw-body-content" id="bodyContent">
+                    <div class="auto-width-container">{{{html-title-heading}}}</div>
+                    <!--            <div id="siteSub">{{msg-tagline}}</div>-->
+                    <div id="contentSub">
+                        {{{html-subtitle}}}
+                        {{{html-undelete-link}}}
+                    </div>
+
+                    {{>PageTabs}}
+                    <div class="auto-width-container">{{{html-body-content}}}</div>
+
+                    <div class="visualClear"></div>
+
+                    {{{html-after-content}}}
+                </main>
+            </div>
+
+            {{>Footer}}
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    document.querySelectorAll("main.article-page-body .mw-heading2").forEach(heading => {
+        heading.classList.add("mdc-ripple-surface")
+        mdc.ripple.MDCRipple.attachTo(heading)
+    })
+
+    const appBarTitle = document.getElementById("appBarTitle")
+    const originalAppBarText = appBarTitle.textContent.trim()
+    const firstHeadingText = document.getElementById("firstHeading").textContent.trim()
+    const mainContent = document.getElementById("mainContent")
+    mainContent.addEventListener("scroll", () => {
+        if (mainContent.scrollTop >= 128) {
+            appBarTitle.textContent = firstHeadingText
+        } else {
+            appBarTitle.textContent = originalAppBarText
+        }
+    })
+</script>

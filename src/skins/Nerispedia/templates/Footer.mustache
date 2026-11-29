@@ -1,0 +1,32 @@
+{{! `role` is unnecessary but kept to support selectors in any gadgets or user styles and to mitigate a VoiceOver bug. }}
+<footer id="footer" class="mw-footer" role="contentinfo" {{{html-user-language-attributes}}}>
+    <div class="auto-width-container">
+        <div id="footerContent">
+
+            <!--            {{!}}{{#data-icons}}{{>FooterList}}{{/data-icons}}-->
+            <div>
+                {{#data-footer}}
+                    <!--                {{#data-last-modified}}{{>LastModifiedLine}}{{/data-last-modified}}-->
+
+                    <div id="copyright">{{#data-copyright}}{{{html}}}{{/data-copyright}}</div>
+                {{/data-footer}}
+            </div>
+
+            <div id="footerBottom">
+                <a id="footerLogo" href="{{link-mainpage}}">
+                    {{#data-logos}}
+                        {{#wordmark}}<img src="{{src}}" width="{{width}}" height="{{height}}" alt="Logo">{{/wordmark}}
+                    {{/data-logos}}
+                </a>
+                {{#data-footer}}
+                    {{#data-places}}
+                        {{#array-items}}
+                            {{{html}}}
+                        {{/array-items}}
+                    {{/data-places}}
+                {{/data-footer}}
+            </div>
+
+        </div>
+    </div>
+</footer>

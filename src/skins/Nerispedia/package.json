@@ -1,0 +1,35 @@
+{
+    "name": "nerispedia",
+    "private": true,
+    "scripts": {
+        "test": "npm -s run lint",
+        "lint": "npm -s run lint:js && npm -s run lint:styles && npm -s run lint:i18n",
+        "lint:fix:js": "npm -s run lint:js -- --fix",
+        "lint:fix:styles": "npm -s run lint:styles -- --fix",
+        "lint:js": "eslint --cache .",
+        "lint:styles": "stylelint \"**/*.{less,css}\"",
+        "lint:i18n": "banana-checker i18n/",
+        "build": "webpack"
+    },
+    "devDependencies": {
+        "@babel/core": "^8.0.1",
+        "@babel/preset-env": "^8.0.2",
+        "babel-loader": "^10.1.1",
+        "eslint-config-wikimedia": "0.32.3",
+        "grunt-banana-checker": "0.13.0",
+        "stylelint-config-wikimedia": "0.18.0",
+        "webpack": "^5.107.2",
+        "webpack-cli": "^7.0.3"
+    },
+    "dependencies": {
+        "@material/ripple": "^14.0.0",
+        "material-components-web": "^14.0.0"
+    },
+    "version": "1.0.0",
+    "description": "Example skin",
+    "main": "webpack.config.js",
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs"
+}

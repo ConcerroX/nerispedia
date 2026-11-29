@@ -1,0 +1,26 @@
+@import "../theme/values/elevation";
+
+.oo-ui-popupWidget {
+    filter: none !important;
+
+    .oo-ui-popupWidget-popup {
+        border: none !important;
+        border-radius: 4px !important;
+
+        .mdc-elevation--z8() !important;
+
+        .oo-ui-popupWidget-body {
+            max-width: calc(100vw - 32px);
+
+            .ve-ui-desktopContext-menu {
+                width: 100% !important;
+            }
+        }
+    }
+
+    .oo-ui-popupWidget-anchor {
+        &::before {
+            border-bottom-color: transparent !important;
+        }
+    }
+}

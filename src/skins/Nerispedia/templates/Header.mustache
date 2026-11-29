@@ -1,0 +1,48 @@
+<header class="mdc-top-app-bar mdc-top-app-bar--fixed mdc-elevation--z4">
+    <div class="mdc-top-app-bar__row">
+        <section class="mdc-top-app-bar__section mdc-top-app-bar__section--align-start">
+            <button class="mdc-icon-button mdc-top-app-bar__navigation-icon"
+                    aria-label="Open navigation menu">
+                <div class="mdc-icon-button__ripple"></div>
+                <i class="material-icons mdc-icon-button__icon">menu</i>
+            </button>
+
+            <a id="p-logo" class="mw-portlet" role="banner" href="{{link-mainpage}}">
+                {{#data-logos}}
+                    <span id="appBarTitle" class="mdc-top-app-bar__title">{{msg-sitetitle}}</span>
+                {{/data-logos}}
+            </a>
+        </section>
+
+        {{#data-search-box}}
+            <form action="{{form-action}}" role="search" class="mw-portlet" id="p-search">
+                <input type="hidden" name="title" value="{{page-title}}">
+<!--                <h3>-->
+<!--                    <label for="searchInput">{{msg-search}}</label>-->
+<!--                </h3>-->
+                {{{html-input}}}
+                {{{html-button-search}}}
+            </form>
+        {{/data-search-box}}
+
+        <section class="mdc-top-app-bar__section mdc-top-app-bar__section--align-end">
+
+            <form action="{{form-action}}" role="search" class="mw-portlet" id="p-search">
+                <input type="hidden" name="title" value="{{page-title}}">
+            </form>
+
+            <button class="mdc-icon-button mdc-top-app-bar__action-item" aria-label="Favorite">
+                <div class="mdc-icon-button__ripple"></div>
+                <i class="material-icons mdc-icon-button__icon">favorite</i>
+            </button>
+            <button class="mdc-icon-button mdc-top-app-bar__action-item" aria-label="Search">
+                <div class="mdc-icon-button__ripple"></div>
+                <i class="material-icons mdc-icon-button__icon">search</i>
+            </button>
+            <button class="mdc-icon-button mdc-top-app-bar__action-item" aria-label="Options">
+                <div class="mdc-icon-button__ripple"></div>
+                <i class="material-icons mdc-icon-button__icon">more_vert</i>
+            </button>
+        </section>
+    </div>
+</header>

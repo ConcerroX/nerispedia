@@ -1,0 +1,178 @@
+@import "../skin";
+@import "../theme/values/typography";
+
+body {
+    text-autospace: normal;
+    font-family: var(--mdc-typography-body1-font-family), sans-serif;
+    overflow-y: hidden;
+
+    #p-logo {
+        &, &:visited {
+            text-decoration: none;
+            color: var(--mdc-theme-on-surface-medium);
+        }
+    }
+
+    #appBarTitle {
+        transition: opacity 1s ease;
+    }
+
+    // Drawer below top app bar pattern per material.io
+    // MDC JS + CDN CSS handle: drawer position/transform, app-content margin,
+    // scrim visibility/click. We only provide dimensions and list styling.
+    .mdc-top-app-bar {
+        z-index: 7;
+    }
+
+    .mdc-top-app-bar--fixed-adjust {
+        height: 100vh;
+
+        .mdc-drawer {
+            width: 256px;
+
+            .mdc-list-item {
+                min-height: 36px;
+                margin: 4px 8px;
+                border-radius: 4px;
+
+                .mdc-list-item__text {
+                    margin: auto 0;
+                }
+            }
+        }
+
+        .mdc-drawer-scrim {
+            z-index: 5;
+        }
+
+
+        .mdc-drawer-app-content {
+            height: calc(100% - 64px);
+            overflow-y: auto;
+            overflow-x: clip;
+            // MDC CSS doesn't include transition on app-content margin — add it
+            transition: margin-left 250ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+    }
+}
+
+.auto-width-container {
+    max-width: ~"min(840px, calc(100% - 32px))";
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.mw-body {
+    overflow-x: clip;
+}
+
+.mw-body-content {
+    margin: 24px 0 24px 0; // TODO: 80px 第一个标题
+
+    .mdc-typography--body1();
+
+    figure[typeof~="mw:File/Thumb"].mw-halign-right {
+        margin: 8px 0 6px 8px;
+        border: none;
+        background: transparent;
+
+        img.mw-file-element {
+            margin: 0;
+            max-width: 100%;
+        }
+
+        figcaption {
+            color: var(--mdc-theme-on-surface-medium);
+            font-family: var(--mdc-typography-font-family), serif;
+            border: none;
+            padding: 6px 0 0 0;
+        }
+
+        .mw-file-description::after {
+            display: none;
+        }
+    }
+
+    .mw-heading2 {
+        height: 48px;
+        padding: 0;
+        margin: 0 0 16px 0;
+        border-radius: 4px 4px 0 0;
+
+        .mf-icon-expand {
+            mask-image: none;
+            background: transparent;
+            width: 24px;
+            height: 24px;
+            margin-right: 16px;
+
+            &::after {
+                .material-icons();
+                color: var(--mdc-theme-on-surface-medium);
+                content: "expand_more";
+            }
+
+            &.mf-icon-rotate-flip {
+                transform: none;
+
+                &::after {
+                    content: "expand_less";
+                }
+            }
+        }
+    }
+
+    h1 {
+        .mdc-typography--headline1();
+        color: var(--mdc-theme-primary);
+        border-bottom: none;
+        margin-bottom: 24px;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    h2 {
+        .mdc-typography--headline2();
+        color: var(--mdc-theme-on-surface);
+        //border-bottom: none;
+        //margin-bottom: 24px;
+        //padding-top: 0;
+        //padding-bottom: 0;
+    }
+}
+
+footer.mw-footer {
+    color: var(--mdc-theme-on-surface-medium);
+    background: var(--mdc-theme-background);
+    border-top: solid 1px rgba(0, 0, 0, 0.12);
+    padding: 16px 0 48px 0;
+
+    #footerContent {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        #footerBottom {
+            #footerLogo {
+                margin-right: 24px;
+            }
+
+            gap: 24px;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            align-items: center;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--mdc-theme-on-surface-medium);
+
+            &:hover {
+                color: var(--mdc-theme-on-surface);
+            }
+        }
+    }
+
+}

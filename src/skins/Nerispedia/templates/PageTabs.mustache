@@ -1,0 +1,87 @@
+<div class="mdc-tab-bar" role="tablist" id="page-tab-bar">
+    <div class="mdc-tab-scroller">
+        <div class="mdc-tab-scroller__scroll-area">
+<!--        <a class="mdc-tab-scroller__scroll-content">-->
+
+            {{#data-portlets}}
+                {{#data-views}}
+                    {{#array-items}}
+                        {{#array-links}}
+                            <a class="mdc-tab mdc-tab--link {{{class}}}" id="{{{id}}}"
+                                {{#array-attributes}} {{key}}="{{value}}" {{/array-attributes}}>
+                                <div class="mdc-tab__content">
+                                    <span class="mdc-tab__icon material-icons" aria-hidden="true"></span>
+                                    <span class="mdc-tab__text-label">{{text}}</span>
+                                </div>
+                                <div class="mdc-tab-indicator">
+                                    <span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span>
+                                </div>
+                                <span class="mdc-tab__ripple"></span>
+                                <div class="mdc-tab__focus-ring"></div>
+                            </a>
+                        {{/array-links}}
+                    {{/array-items}}
+                {{/data-views}}
+            {{/data-portlets}}
+
+        </div>
+    </div>
+</div>
+
+<script>
+    const ICON_MAP = {
+        "ca-view": "book",
+        "ca-ve-edit": "edit",
+        "ca-edit": "code",
+        "ca-history": "history",
+    }
+
+    document.querySelectorAll("#page-tab-bar a").forEach(tab => {
+        if (tab.classList.contains("selected")) {
+            tab.classList.add("mdc-ripple-primary", "mdc-tab--active")
+            tab.querySelector(".mdc-tab-indicator").classList.add("mdc-tab-indicator--active")
+        } else {
+            tab.classList.add("mdc-ripple-surface")
+        }
+
+        tab.querySelector(".mdc-tab__icon").textContent = ICON_MAP[tab.id]
+        const ripple = mdc.ripple.MDCRipple.attachTo(tab)
+        // ripple.unbounded = true
+    })
+</script>
+
+<style lang="less">
+
+    #page-tab-bar {
+        box-shadow: inset rgba(0, 0, 0, 0.12) 0 -1px;
+        margin-bottom: 24px;
+
+        .mdc-tab-scroller {
+            max-width: 840px;
+            margin-left: auto;
+            margin-right: auto;
+
+            .mdc-tab-scroller__scroll-area {
+                overflow-x: scroll;
+            }
+        }
+
+        .mdc-tab--link {
+            text-decoration: none;
+
+            &:link, &:visited, &:hover, &:active, &:focus {
+                text-decoration: none;
+                color: inherit;
+            }
+
+            &:not(.mdc-tab--active) {
+                .mdc-tab__ripple::before, & .mdc-tab__ripple::after {
+                    background-color: transparent !important;
+                }
+            }
+
+        }
+
+    }
+
+</style>

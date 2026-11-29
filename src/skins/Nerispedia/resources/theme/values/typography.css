@@ -1,0 +1,12 @@
+body {
+  --mdc-typography-headline1-font-size: 3rem;
+  --mdc-typography-headline1-line-height: 3rem;
+  --mdc-typography-headline1-font-weight: 700;
+  --mdc-typography-headline2-font-size: 1.5rem;
+  --mdc-typography-headline2-line-height: 1.5rem;
+  --mdc-typography-font-family: "Times New Roman", "Shanggu Serif", "Noto Serif", serif;
+  --mdc-typography-headline2-font-family: var(--mdc-typography-font-family);
+  --mdc-typography-body1-font-family: "Times New Roman", "致一宋體", "Shanggu Serif", "Noto Serif", serif;
+  --mdc-typography-headline6-font-weight: 600;
+}
+/*# sourceMappingURL=typography.css.map */

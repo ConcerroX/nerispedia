@@ -1,0 +1,12 @@
+# 本地开发覆盖 — 开启构建 + bind mount 实时修改
+# 服务器上不需要这个文件
+services:
+  nerispedia:
+    build: .
+    volumes:
+      - ./src/extensions/VisualEditor/:/var/www/html/extensions/VisualEditor/
+      - ./src/extensions/MobileFrontend/:/var/www/html/extensions/MobileFrontend/
+      - ./src/skins/Material/:/var/www/html/skins/Material/
+      - ./src/skins/Nerispedia/:/var/www/html/skins/Nerispedia/
+      # 重新配置期间先注释，避免挂载源缺失导致 Docker 建空目录
+      # - ./src/LocalSettings.php:/var/www/html/LocalSettings.php

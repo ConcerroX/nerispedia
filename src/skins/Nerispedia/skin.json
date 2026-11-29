@@ -1,0 +1,103 @@
+{
+    "name": "Nerispedia",
+    "version": "1.0.0",
+    "author": [
+        "ConcerroX"
+    ],
+    "url": "https://www.mediawiki.org/wiki/Skin:Nerispedia",
+    "descriptionmsg": "nerispedia-skin-desc",
+    "namemsg": "skinname-nerispedia",
+    "license-name": "CC0-1.0",
+    "type": "skin",
+    "requires": {
+        "MediaWiki": ">= 1.45"
+    },
+    "AutoloadClasses": {
+        "Nerispedia": "Nerispedia.php"
+    },
+    "ValidSkinNames": {
+        "nerispedia": {
+            "class": "Nerispedia",
+            "args": [
+                {
+                    "name": "nerispedia",
+                    "responsive": true,
+                    "toc": false,
+                    "templateDirectory": "templates",
+                    "templateSectionLinks": "SectionEdit",
+                    "messages": [
+                        "nerispedia-no-categories",
+                        "sitetitle",
+                        "search",
+                        "otherlanguages",
+                        "tagline",
+                        "navigation-heading"
+                    ],
+                    "styles": [
+                        "skins.nerispedia.styles"
+                    ],
+                    "scripts": [
+                        "skins.nerispedia"
+                    ]
+                }
+            ]
+        }
+    },
+    "MessagesDirs": {
+        "Nerispedia": [
+            "i18n"
+        ]
+    },
+    "ResourceModules": {
+        "skins.nerispedia.styles": {
+            "class": "MediaWiki\\ResourceLoader\\SkinModule",
+            "features": {
+                "normalize": true,
+                "elements": true,
+                "content-tables": true,
+                "content-links": true,
+                "content-media": true,
+                "content-links-external": true,
+                "interface-category": true
+            },
+            "targets": [
+                "desktop",
+                "mobile"
+            ],
+            "styles": [
+                "resources/skin.less"
+            ]
+        },
+        "skins.nerispedia": {
+            "targets": [
+                "desktop",
+                "mobile"
+            ],
+            "dependencies": [
+                "vue"
+            ],
+            "packageFiles": [
+                "resources/skin.js",
+                "resources/theme/common.js",
+                "resources/theme/material-components-web.min.js"
+            ]
+        }
+    },
+    "ResourceFileModulePaths": {
+        "localBasePath": "",
+        "remoteSkinPath": "Nerispedia"
+    },
+    "ResourceModuleSkinStyles": {
+        "nerispedia": {
+            "+ext.echo.styles.badge": "resources/extensions/echo.styles.badge.less"
+        }
+    },
+    "attributes": {
+        "MobileFrontend": {
+            "EditorAvailableSkins": [
+                "nerispedia"
+            ]
+        }
+    },
+    "manifest_version": 2
+}

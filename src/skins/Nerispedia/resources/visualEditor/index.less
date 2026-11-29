@@ -1,0 +1,56 @@
+@import "../theme/values/elevation";
+@import "mobileOverlay/index";
+
+.ve-ui-toolbar {
+    z-index: 2;
+    top: 0;
+    position: sticky !important;
+}
+
+.oo-ui-toolbar-position-top > .oo-ui-toolbar-bar {
+    border-bottom: none !important;
+    .mdc-elevation--z2() !important;
+}
+
+.oo-ui-popupToolGroup-tools {
+    border: none !important;
+    border-radius: 4px;
+    overflow: clip;
+    padding: 8px 0;
+    .mdc-elevation--z8() !important;
+}
+
+.ve-init-mw-desktopArticleTarget-toolbarPlaceholder-bar {
+    height: 4px !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+}
+
+.ve-init-mw-desktopArticleTarget-toolbarPlaceholder-floating, .ve-init-mw-desktopArticleTarget-toolbarPlaceholder-open {
+    height: 4px !important;
+}
+
+.ve-init-mw-progressBarWidget {
+    height: 4px !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.ve-init-mw-desktopArticleTarget-loading-overlay {
+    top: 0 !important;
+}
+
+.ve-init-mw-progressBarWidget-bar {
+    background-color: var(--mdc-theme-primary) !important;
+    height: 4px !important;
+}
+
+.oo-ui-popupToolGroup-tools .oo-ui-tool-link .oo-ui-tool-title {
+    padding-left: 16px;
+}
+
+//.oo-ui-toolbar-narrow .oo-ui-popupToolGroup-tools .oo-ui-tool-link {
+//    padding: 12px 16px !important;
+//}

@@ -1,0 +1,50 @@
+body {
+  --mdc-typography-headline1-font-size: 3rem;
+  --mdc-typography-headline1-line-height: 3rem;
+  --mdc-typography-headline1-font-weight: 700;
+
+  --mdc-typography-headline2-font-size: 1.5rem;
+  --mdc-typography-headline2-line-height: 1.5rem;
+
+  --mdc-typography-font-family: "Times New Roman", "Shanggu Serif", "Noto Serif", serif;
+  --mdc-typography-headline2-font-family: var(--mdc-typography-font-family);
+  --mdc-typography-body1-font-family: "Times New Roman", "致一宋體", "Shanggu Serif", "Noto Serif", serif;
+
+  --mdc-typography-headline6-font-weight: 600;
+}
+
+.mdc-typography--headline1() {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  font-family: var(--mdc-typography-headline1-font-family, var(--mdc-typography-font-family)), serif;
+  font-size: var(--mdc-typography-headline1-font-size, 6rem);
+  line-height: var(--mdc-typography-headline1-line-height, 6rem);
+  font-weight: var(--mdc-typography-headline1-font-weight, 300);
+  letter-spacing: var(--mdc-typography-headline1-letter-spacing, -0.015625em);
+  text-decoration: var(--mdc-typography-headline1-text-decoration, inherit);
+  text-transform: var(--mdc-typography-headline1-text-transform, inherit);
+}
+
+.mdc-typography--headline2() {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  font-family: var(--mdc-typography-headline2-font-family, var(--mdc-typography-font-family)), serif;
+  font-size: var(--mdc-typography-headline2-font-size, 3.75rem);
+  line-height: var(--mdc-typography-headline2-line-height, 3.75rem);
+  font-weight: var(--mdc-typography-headline2-font-weight, 300);
+  letter-spacing: var(--mdc-typography-headline2-letter-spacing, -0.0083333333em);
+  text-decoration: var(--mdc-typography-headline2-text-decoration, inherit);
+  text-transform: var(--mdc-typography-headline2-text-transform, inherit);
+}
+
+.mdc-typography--body1() {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  font-family: var(--mdc-typography-body1-font-family, var(--mdc-typography-font-family)), sans-serif;
+  font-size: var(--mdc-typography-body1-font-size, 1rem);
+  line-height: var(--mdc-typography-body1-line-height, 1.5rem);
+  font-weight: var(--mdc-typography-body1-font-weight, 400);
+  letter-spacing: var(--mdc-typography-body1-letter-spacing, 0.03125em);
+  text-decoration: var(--mdc-typography-body1-text-decoration, inherit);
+  text-transform: var(--mdc-typography-body1-text-transform, inherit);
+}

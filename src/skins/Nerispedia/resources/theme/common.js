@@ -1,0 +1,1 @@
+const mdc = require("./material-components-web.min.js")

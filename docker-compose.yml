@@ -1,0 +1,20 @@
+services:
+  nerispedia:
+    image: 154.9.24.158:5000/nerispedia:latest
+    container_name: nerispedia
+    ports:
+      - "${NERISPEDIA_PORT:-80}:80"
+    environment:
+      - NERISPEDIA_ENV=${NERISPEDIA_ENV:-production}
+      - NERISPEDIA_SERVER=${NERISPEDIA_SERVER:-http://localhost:81}
+      - NERISPEDIA_DB_PASSWORD=${NERISPEDIA_DB_PASSWORD:?NERISPEDIA_DB_PASSWORD is required}
+      - NERISPEDIA_DB_SERVER=${NERISPEDIA_DB_SERVER:-host.docker.internal:8306}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - nerispedia-cache:/var/cache/nerispedia
+      - nerispedia-images:/var/www/html/images
+
+volumes:
+  nerispedia-cache:
+  nerispedia-images:
