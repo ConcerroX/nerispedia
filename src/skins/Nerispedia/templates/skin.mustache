@@ -2,6 +2,22 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined">
 <script src="https://unpkg.com/material-components-web@latest/dist/material-components-web.min.js"></script>
 
+<style>
+.mdc-drawer__header { position: relative; padding: 16px 16px 12px; }
+.mdc-drawer__title { font-size: 0.875rem; line-height: 1.375rem; font-weight: 500; letter-spacing: 0.00714em; }
+.mdc-drawer__title::before { height: 32px; }
+.neri-logout { position: absolute; top: 4px; right: 4px; z-index: 5; }
+.neri-logout, .neri-logout:link, .neri-logout:visited, .neri-logout:hover, .neri-logout:active { color: var(--mdc-theme-on-surface-medium); text-decoration: none; }
+#sidebar-nav .mdc-list-item { padding-left: 8px; padding-right: 8px; }
+.neri-drawer-avatar { display: block; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: rgba(128,128,128,.3); }
+.neri-drawer-avatar--empty { display: flex; align-items: center; justify-content: center; font-size: 24px; color: #666; }
+.neri-drawer-login { display: block; text-decoration: none; color: inherit; }
+.neri-drawer-login:hover { text-decoration: none; color: inherit; }
+#mainContent { display: flex; flex-direction: column; min-height: calc(100vh - 64px); }
+#content { flex: 1 0 auto; }
+@media (max-width: 599px) { #mainContent { min-height: calc(100vh - 56px); } }
+</style>
+
 <div id="mw-wrapper">
 
     <div id="mw-navigation">
@@ -13,6 +29,29 @@
     <div class="mdc-top-app-bar--fixed-adjust">
 
         <aside class="mdc-drawer mdc-drawer--dismissible">
+            <div class="mdc-drawer__header">
+                {{#sidebar-logged-in}}
+                {{#sidebar-has-avatar}}
+                <img class="neri-drawer-avatar" src="{{sidebar-avatar-url}}" alt="" />
+                {{/sidebar-has-avatar}}
+                {{^sidebar-has-avatar}}
+                <span class="neri-drawer-avatar neri-drawer-avatar--empty material-icons">person</span>
+                {{/sidebar-has-avatar}}
+                <span class="mdc-drawer__title">{{sidebar-display-name}}</span>
+                {{#sidebar-has-email}}<span class="mdc-drawer__subtitle">{{sidebar-user-email}}</span>{{/sidebar-has-email}}
+                <a class="mdc-icon-button neri-logout" href="/oauth2/sign_out?rd=/" aria-label="Logout">
+                    <div class="mdc-icon-button__ripple"></div>
+                    <i class="material-icons mdc-icon-button__icon">logout</i>
+                </a>
+                {{/sidebar-logged-in}}
+                {{^sidebar-logged-in}}
+                <a class="neri-drawer-login" href="/oauth2/start?rd=/">
+                    <span class="neri-drawer-avatar neri-drawer-avatar--empty material-icons">person</span>
+                    <span class="mdc-drawer__title">登录</span>
+                </a>
+                {{/sidebar-logged-in}}
+            </div>
+            <div class="mdc-deprecated-list-divider" role="separator"></div>
             <div class="mdc-drawer__content">
                 <nav class="mdc-list" id="sidebar-nav">
 
