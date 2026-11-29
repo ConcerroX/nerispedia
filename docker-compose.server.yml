@@ -1,0 +1,60 @@
+# Production stack on hk-comp.
+# Traffic: caddy(front) -> oauth2-proxy(front,back) -> nerispedia(back) -> postgres(back)
+services:
+  nerispedia:
+    build: .
+    image: nerispedia:latest
+    container_name: nerispedia
+    restart: always
+    environment:
+      - NERISPEDIA_ENV=production
+      - NERISPEDIA_SERVER=https://wiki.ninrican.xyz
+      - NERISPEDIA_DB_HOST=postgres
+      - NERISPEDIA_DB_PASSWORD=${NERISPEDIA_DB_PASSWORD:?required}
+      - NERISPEDIA_SECRET_KEY=${NERISPEDIA_SECRET_KEY:?required}
+      - NERISPEDIA_UPGRADE_KEY=${NERISPEDIA_UPGRADE_KEY:-change-me}
+    volumes:
+      - nerispedia-cache:/var/cache/nerispedia
+      - nerispedia-images:/var/www/html/images
+    networks:
+      - back
+
+  oauth2-proxy:
+    image: quay.io/oauth2-proxy/oauth2-proxy:v7.6.0
+    container_name: nerispedia-oauth2-proxy
+    restart: always
+    depends_on:
+      - nerispedia
+    environment:
+      OAUTH2_PROXY_CLIENT_ID: 322bisw1xodsoagib4wi5
+      OAUTH2_PROXY_CLIENT_SECRET: ${OAUTH2_PROXY_CLIENT_SECRET:?required}
+      OAUTH2_PROXY_COOKIE_SECRET: ${OAUTH2_PROXY_COOKIE_SECRET:?required}
+    command:
+      - --http-address=0.0.0.0:4180
+      - --provider=oidc
+      - --oidc-issuer-url=https://auth.ninrican.xyz/oidc
+      - --email-domain=*
+      - --upstream=http://nerispedia:80
+      - --redirect-url=https://wiki.ninrican.xyz/oauth2/callback
+      - --reverse-proxy=true
+      - --pass-user-headers
+      - --pass-access-token
+      - --set-xauthrequest
+      - --skip-auth-route=.*
+      - --skip-provider-button=true
+      - --cookie-secure=true
+      - --scope=openid profile email
+      - --code-challenge-method=S256
+    networks:
+      - front
+      - back
+
+networks:
+  front:
+    external: true
+  back:
+    external: true
+
+volumes:
+  nerispedia-cache:
+  nerispedia-images:
