@@ -36,6 +36,7 @@ services:
       - --redirect-url=${NERISPEDIA_SERVER:-http://localhost:81}/oauth2/callback
       - --reverse-proxy=true
       - --pass-user-headers
+      - --pass-access-token
       - --set-xauthrequest
       - --skip-auth-route=.*
       - --skip-provider-button=true
