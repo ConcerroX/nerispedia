@@ -31,7 +31,7 @@ $wgSitename = "寧安大典";
 $wgScriptPath = "";
 
 ## The protocol and server name to use in fully-qualified URLs
-$wgServer = "http://localhost:81";
+$wgServer = getenv( 'NERISPEDIA_SERVER' ) ?: 'http://localhost:81';
 
 ## The URL path to static resources (images, scripts, etc.)
 $wgResourceBasePath = $wgScriptPath;
