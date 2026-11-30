@@ -90,7 +90,7 @@ var mdc = require("./theme/material-components-web.min.js");
         initDrawer(e.matches ? "modal" : "dismissible")
     })
     initDrawer(mql.matches ? "modal" : "dismissible")
-})()
+})();
 
 (function () {
     var iconMap = {
