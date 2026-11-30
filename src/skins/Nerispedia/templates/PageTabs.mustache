@@ -28,67 +28,6 @@
     </div>
 </div>
 
-<script>
-    const ICON_MAP = {
-        "ca-view": "book",
-        "ca-ve-edit": "edit",
-        "ca-edit": "code",
-        "ca-history": "history",
-    }
-
-    // Determine the active view tab from the URL. MediaWiki only sets the
-    // "selected" class based on ?action=, but VisualEditor edits use
-    // ?veaction=edit, so the edit tab would otherwise never be marked active.
-    function activeTabId() {
-        const p = new URLSearchParams(location.search)
-        const va = p.get("veaction")
-        const ac = p.get("action")
-        if (va === "edit" || va === "editsource") return "ca-ve-edit"
-        if (ac === "edit" || ac === "submit") return "ca-edit"
-        if (ac === "history") return "ca-history"
-        if (!ac || ac === "view") return "ca-view"
-        return null
-    }
-
-    function applyActiveTab() {
-        const wantId = activeTabId()
-        document.querySelectorAll("#page-tab-bar a").forEach(tab => {
-            const isActive = wantId ? tab.id === wantId : tab.classList.contains("selected")
-            tab.classList.toggle("mdc-tab--active", isActive)
-            tab.classList.toggle("mdc-ripple-primary", isActive)
-            if (!isActive) tab.classList.add("mdc-ripple-surface")
-            const ind = tab.querySelector(".mdc-tab-indicator")
-            if (ind) ind.classList.toggle("mdc-tab-indicator--active", isActive)
-
-            const icon = tab.querySelector(".mdc-tab__icon")
-            if (icon && !icon.dataset.initialized) {
-                icon.textContent = ICON_MAP[tab.id] || ""
-                icon.dataset.initialized = "1"
-            }
-            if (!tab.dataset.rippleAttached) {
-                mdc.ripple.MDCRipple.attachTo(tab)
-                tab.dataset.rippleAttached = "1"
-            }
-        })
-    }
-
-    applyActiveTab()
-
-    // VisualEditor navigates in place. Its hooks are the stable integration
-    // point; patching the browser History API conflicts with VE's environment.
-    mw.hook("ve.activationComplete").add(() => {
-        document.querySelectorAll("#page-tab-bar a").forEach(tab => {
-            const isActive = tab.id === "ca-ve-edit"
-            tab.classList.toggle("mdc-tab--active", isActive)
-            tab.classList.toggle("mdc-ripple-primary", isActive)
-            if (!isActive) tab.classList.add("mdc-ripple-surface")
-            const ind = tab.querySelector(".mdc-tab-indicator")
-            if (ind) ind.classList.toggle("mdc-tab-indicator--active", isActive)
-        })
-    })
-    mw.hook("ve.deactivationComplete").add(applyActiveTab)
-</script>
-
 <style lang="less">
 
     #page-tab-bar {

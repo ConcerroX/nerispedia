@@ -91,3 +91,54 @@ var mdc = require("./theme/material-components-web.min.js");
     })
     initDrawer(mql.matches ? "modal" : "dismissible")
 })()
+
+(function () {
+    var iconMap = {
+        "ca-view": "book",
+        "ca-ve-edit": "edit",
+        "ca-edit": "code",
+        "ca-history": "history"
+    }
+
+    function activeTabId() {
+        var params = new URLSearchParams(window.location.search)
+        var veAction = params.get("veaction")
+        var action = params.get("action")
+        if (veAction === "edit" || veAction === "editsource") return "ca-ve-edit"
+        if (action === "edit" || action === "submit") return "ca-edit"
+        if (action === "history") return "ca-history"
+        if (!action || action === "view") return "ca-view"
+        return null
+    }
+
+    function applyActiveTab(activeId) {
+        var wantedId = activeId || activeTabId()
+        document.querySelectorAll("#page-tab-bar a").forEach(function (tab) {
+            var isActive = wantedId ? tab.id === wantedId : tab.classList.contains("selected")
+            tab.classList.toggle("mdc-tab--active", isActive)
+            tab.classList.toggle("mdc-ripple-primary", isActive)
+            if (!isActive) tab.classList.add("mdc-ripple-surface")
+
+            var indicator = tab.querySelector(".mdc-tab-indicator")
+            if (indicator) indicator.classList.toggle("mdc-tab-indicator--active", isActive)
+
+            var icon = tab.querySelector(".mdc-tab__icon")
+            if (icon && !icon.dataset.initialized) {
+                icon.textContent = iconMap[tab.id] || ""
+                icon.dataset.initialized = "1"
+            }
+            if (!tab.dataset.rippleAttached) {
+                mdc.ripple.MDCRipple.attachTo(tab)
+                tab.dataset.rippleAttached = "1"
+            }
+        })
+    }
+
+    applyActiveTab()
+    mw.hook("ve.activationComplete").add(function () {
+        applyActiveTab("ca-ve-edit")
+    })
+    mw.hook("ve.deactivationComplete").add(function () {
+        applyActiveTab()
+    })
+})()

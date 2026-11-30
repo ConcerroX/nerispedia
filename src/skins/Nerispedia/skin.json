@@ -84,6 +84,7 @@
                 "mobile"
             ],
             "dependencies": [
+                "mediawiki.base",
                 "vue"
             ],
             "packageFiles": [
