@@ -74,17 +74,19 @@
 
     applyActiveTab()
 
-    // VisualEditor switches between read and edit in place (it rewrites the URL
-    // via the History API without a full reload), so re-evaluate on URL changes.
-    ["pushState", "replaceState"].forEach(name => {
-        const orig = window.history[name]
-        window.history[name] = function (...args) {
-            const result = orig.apply(this, args)
-            applyActiveTab()
-            return result
-        }
+    // VisualEditor navigates in place. Its hooks are the stable integration
+    // point; patching the browser History API conflicts with VE's environment.
+    mw.hook("ve.activationComplete").add(() => {
+        document.querySelectorAll("#page-tab-bar a").forEach(tab => {
+            const isActive = tab.id === "ca-ve-edit"
+            tab.classList.toggle("mdc-tab--active", isActive)
+            tab.classList.toggle("mdc-ripple-primary", isActive)
+            if (!isActive) tab.classList.add("mdc-ripple-surface")
+            const ind = tab.querySelector(".mdc-tab-indicator")
+            if (ind) ind.classList.toggle("mdc-tab-indicator--active", isActive)
+        })
     })
-    window.addEventListener("popstate", applyActiveTab)
+    mw.hook("ve.deactivationComplete").add(applyActiveTab)
 </script>
 
 <style lang="less">
