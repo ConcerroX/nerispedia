@@ -36,8 +36,24 @@
         "ca-history": "history",
     }
 
+    // Determine the active view tab from the URL. MediaWiki only sets the
+    // "selected" class based on ?action=, but VisualEditor edits use
+    // ?veaction=edit, so the edit tab would otherwise never be marked active.
+    function activeTabId() {
+        const p = new URLSearchParams(location.search)
+        const va = p.get("veaction")
+        const ac = p.get("action")
+        if (va === "edit" || va === "editsource") return "ca-ve-edit"
+        if (ac === "edit" || ac === "submit") return "ca-edit"
+        if (ac === "history") return "ca-history"
+        if (!ac || ac === "view") return "ca-view"
+        return null
+    }
+
+    const wantId = activeTabId()
     document.querySelectorAll("#page-tab-bar a").forEach(tab => {
-        if (tab.classList.contains("selected")) {
+        const isActive = wantId ? tab.id === wantId : tab.classList.contains("selected")
+        if (isActive) {
             tab.classList.add("mdc-ripple-primary", "mdc-tab--active")
             tab.querySelector(".mdc-tab-indicator").classList.add("mdc-tab-indicator--active")
         } else {
