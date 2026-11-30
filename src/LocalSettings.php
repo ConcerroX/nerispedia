@@ -179,6 +179,8 @@ $wgUsePathInfo = true;
 $wgMFAutodetectMobileView = true;
 $wgDefaultMobileSkin = "nerispedia";
 $wgMFCollapseSectionsByDefault = false;
+// nerispedia MF fork: also make sections collapsible in the desktop view
+$wgMFDesktopCollapsibleSections = true;
 
 // CodeMirror enabled by default for users
 $wgDefaultUserOptions["usecodemirror"] = true;

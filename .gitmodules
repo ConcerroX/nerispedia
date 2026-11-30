@@ -4,7 +4,7 @@
 	branch = REL1_46
 [submodule "src/extensions/MobileFrontend"]
 	path = src/extensions/MobileFrontend
-	url = https://github.com/wikimedia/mediawiki-extensions-MobileFrontend.git
+	url = https://github.com/ConcerroX/nerispedia-extensions-mobilefrontend.git
 	branch = REL1_46
 [submodule "src/extensions/CodeMirror"]
 	path = src/extensions/CodeMirror
