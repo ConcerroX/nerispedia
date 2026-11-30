@@ -77,8 +77,8 @@
     // VisualEditor switches between read and edit in place (it rewrites the URL
     // via the History API without a full reload), so re-evaluate on URL changes.
     ["pushState", "replaceState"].forEach(name => {
-        const orig = history[name]
-        history[name] = function (...args) {
+        const orig = window.history[name]
+        window.history[name] = function (...args) {
             const result = orig.apply(this, args)
             applyActiveTab()
             return result
